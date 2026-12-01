@@ -23,7 +23,22 @@ The app is not yet signed with an Apple or Microsoft developer certificate, so t
 
 **macOS.** Open the `.dmg` and drag Kissflow Academy into Applications. On first launch macOS says it cannot verify the developer: open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway**. You only do this once.
 
-**Windows.** Run the installer. If SmartScreen shows "Windows protected your PC", click **More info › Run anyway**. The installer fetches Microsoft Edge WebView2 if your PC does not already have it.
+**Windows.** Run the installer. If your browser holds the download, choose **Keep**. When SmartScreen shows "Windows protected your PC", click **More info**, then **Run anyway** (the **Run anyway** button only appears after you click **More info**). You only do this once; updates install without the warning. The installer fetches Microsoft Edge WebView2 if your PC does not already have it.
+
+To skip the warning, install from PowerShell instead. Press the Windows key, type **PowerShell**, press Enter, then paste this and press Enter (no admin rights needed):
+
+```powershell
+$u = "https://github.com/abhiram-kissflow/kf-academy-releases/releases/latest/download/Kissflow-Academy-windows-x64-setup.exe"
+$f = "$env:TEMP\KA-setup.exe"
+curl.exe -fL -o $f $u
+if ($LASTEXITCODE -eq 0) {
+  Start-Process $f /S -Wait
+  Remove-Item $f
+  Start-Process "$env:LOCALAPPDATA\Kissflow Academy\kf-academy.exe"
+}
+```
+
+A file downloaded with `curl.exe` isn't marked as coming from the internet, so SmartScreen doesn't stop it. On a work PC that blocks unsigned apps, ask IT to allow the installer.
 
 **Linux AppImage.** Make it executable, then run it:
 
